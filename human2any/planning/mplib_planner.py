@@ -108,6 +108,18 @@ class MPLibPlanner(object):
 		# self.planner.planning_world.detach_all_objects(also_remove=also_remove)
 		# todo remove hard-coded names
 
+	@staticmethod
+	def _plan(plan_fn, *args, **kwargs):
+		"""Call mplib's plan_pose / plan_qpos. When the time parameterization (TOPP) of the path it found
+		fails, mplib raises RuntimeError("Fail to parameterize path"); that is a planning failure like the
+		ones mplib reports in "status", and is returned as one instead of ending the episode."""
+		try:
+			return plan_fn(*args, **kwargs)
+		except RuntimeError as e:
+			if "parameterize" not in str(e):
+				raise
+			return {"status": f"TOPP failed: {e}"}
+
 	def plan_to_pose(self, q0, tar_ctrl_pose, save_folder=""):
 		if len(q0) == self.arm_dim:
 			q0 = np.concatenate([q0, np.zeros(2)], axis=0)
@@ -116,7 +128,8 @@ class MPLibPlanner(object):
 		mv_link_pose = world2base @ tar_ctrl_pose @ self.mv_link_to_ctrl
 		mv_link_pose = Pose(mv_link_pose)
 
-		res = self.planner.plan_pose(
+		res = self._plan(
+			self.planner.plan_pose,
 			mv_link_pose, q0, time_step=self.time_step, planning_time=self.time_cost, wrt_world=True
 		)
 
@@ -182,8 +195,8 @@ class MPLibPlanner(object):
 
 		qposes = np.array(qposes)
 
-		res = self.planner.plan_qpos(
-			qposes, q0, time_step=self.time_step, planning_time=self.time_cost
+		res = self._plan(
+			self.planner.plan_qpos, qposes, q0, time_step=self.time_step, planning_time=self.time_cost
 		)
 
 		if res["status"] == "Success":
