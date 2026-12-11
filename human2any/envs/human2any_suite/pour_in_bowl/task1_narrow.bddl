@@ -1,0 +1,132 @@
+(define (problem Human2Any_Lab8_Tabletop_Manipulation)
+  (:domain robosuite)
+  (:language close the microwave door)
+    (:regions
+      (microwave_init_region
+          (:target table)
+          (:ranges (
+              (0.2999999 0.1 0.3 0.1000001)
+            )
+          )
+          (:yaw_rotation (
+              (-1.8 -1.79)
+            )
+          )
+      )
+      (tool_init_region
+          (:target table)
+          (:ranges (
+              (-0.15 -0.15 -0.149999 -0.149999)
+            )
+          )
+          (:yaw_rotation (
+               (2.87 2.88)
+            )
+          )
+      )
+      (contain_region
+        (:target tool)
+        (:ranges (
+              (0 0 0 0)
+            )
+          )
+          (:yaw_rotation (
+              (0.0 0.0)
+            )
+          )
+      )
+      (target_init_region
+          (:target table)
+          (:ranges (
+              (-0.05 0.08 -0.04999 0.08001)
+            )
+          )
+          (:yaw_rotation (
+              (6.27 6.28)
+            )
+          )
+      )
+      (left_top_init_region
+          (:target table)
+          (:ranges (
+              (-0.35 -0.3 -0.34999 -0.2999)
+            )
+          )
+          (:yaw_rotation (
+              (6.27 6.28)
+            )
+          )
+      )
+      (right_top_init_region
+          (:target table)
+          (:ranges (
+              (-0.25 0.25 -0.24999 0.25001)
+            )
+          )
+          (:yaw_rotation (
+              (6.27 6.28)
+            )
+          )
+      )
+      (right_mid_init_region
+          (:target table)
+          (:ranges (
+              (-0.25 0.15 -0.24999 0.15001)
+            )
+          )
+          (:yaw_rotation (
+              (6.27 6.28)
+            )
+          )
+      )
+    )
+
+  (:camera
+    (:ranges (
+        (1.4 30 0 1.4 30 0)
+      )
+    )
+    (:unit degrees)
+    (:jitter_mode normal)
+  )
+
+  (:fixtures
+    table - table
+    microwave_1 - microwave_3_narrow_open
+  )
+
+  (:objects
+    tool - customize_mug_7
+    target - customize_bowl_5
+    pot_1 - moka_pot
+    milk_1 - milk
+    wine_1 - wine_bottle
+    ball_1 - customize_ball
+  )
+
+  (:obj_of_interest
+    tool
+    target
+  )
+
+  (:init
+    (On microwave_1 table_microwave_init_region)
+    (On tool table_tool_init_region)
+    (In ball_1 tool_contain_region)
+    (On target table_target_init_region)
+    (On pot_1 table_left_top_init_region)
+    (On milk_1 table_right_top_init_region)
+    (On wine_1 table_right_mid_init_region)
+    (Open microwave_1)
+  )
+
+  (:goal
+    (And (In ball_1 target))
+  )
+
+  (:demonstration
+    (Grasp tool)
+    (In ball_1 target)
+  )
+
+)

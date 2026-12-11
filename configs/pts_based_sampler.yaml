@@ -1,0 +1,47 @@
+
+# env
+mode: train
+task_name: "mug_rim"
+# define grasp_(), grasp_(_dex) or motion_()
+sampler: "grasp"
+# grasp or motion
+num_split: 1
+obs_dim: 3
+feat_dim: 256
+action_dim: 6
+obs_steps: 1
+dataset: ""
+# train
+device: cuda
+seed: 0
+gradient_steps: 60000
+centralize: true
+batch_size: 128  # the released samplers were trained with 128
+horizon: 16
+nn: chi_unet
+nn_condition: point_transformer
+diffusion: ddpm
+sample_steps: 20 # 50
+# optimizer
+lr: 1e-4
+# eval
+eval_episodes: 64
+model_path: ""
+temperature: 1.0
+# log
+exp_name: "pts_based_sampler"
+save_path: outputs_dp
+project: human2any
+group: ${sampler}_${task_name}
+wandb_mode: offline
+log_freq: 1000
+save_freq: 10000
+work_dir: ./diffusion_models/${exp_name}/${sampler}_${task_name}_${now:%Y%m%d_%H%M%S}
+# hydra
+hydra:
+  run:
+    dir: ${work_dir}
+  job:
+    chdir: false
+
+

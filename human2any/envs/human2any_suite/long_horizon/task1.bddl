@@ -1,0 +1,152 @@
+(define (problem Human2Any_Lab2_Tabletop_Manipulation)
+  (:domain robosuite)
+  (:language pour the ball from the mug into the bowl on the table, then put the bowl from the cabinet on the plate and place the food in it)
+    (:regions
+      (wooden_cabinet_init_region
+          (:target table)
+          (:ranges (
+              (-0.15 0.28 -0.1 0.3)
+            )
+          )
+          (:yaw_rotation (
+              (-0.26 0.26)
+            )
+          )
+      )
+      (contain_region
+        (:target mug_1)
+        (:ranges (
+              (0 0 0 0)
+            )
+          )
+          (:yaw_rotation (
+              (0.0 0.0)
+            )
+          )
+      )
+      (tool_init_region
+          (:target table)
+          (:ranges (
+              (-0.2 -0.25 -0.18 -0.2)
+            )
+          )
+          (:yaw_rotation (
+               (2.87 3.40)
+            )
+          )
+      )
+      (target_init_region
+          (:target table)
+          (:ranges (
+              (-0.05 -0.2 0.0 -0.15)
+            )
+          )
+          (:yaw_rotation (
+              (0.0 6.28)
+            )
+          )
+      )
+      (top_region
+          (:target wooden_cabinet_1)
+      )
+      (top_side
+          (:target wooden_cabinet_1)
+      )
+      (plate_init_region
+          (:target table)
+          (:ranges (
+              (-0.15 0.0 -0.1 0.03)
+            )
+          )
+          (:yaw_rotation (
+              (0.0 0.0)
+            )
+          )
+      )
+      (food_init_region
+          (:target table)
+          (:ranges (
+              (0.0 -0.01 0.02 0.01)
+            )
+          )
+          (:yaw_rotation (
+              (0.0 6.28)
+            )
+          )
+      )
+      (wine_init_region
+          (:target table)
+          (:ranges (
+              (0.03 0.15 0.08 0.2)
+            )
+          )
+          (:yaw_rotation (
+              (0.0 6.28)
+            )
+          )
+      )
+
+    )
+
+  (:camera
+    (:ranges (
+        (1.4 30 -0 1.4 30 0)
+      )
+    )
+    (:unit degrees)
+    (:jitter_mode normal)
+  )
+
+  (:fixtures
+    table - table
+    wooden_cabinet_1 - wooden_cabinet
+  )
+
+  (:objects
+    bowl_1 - akita_black_bowl
+    plate_1 - plate
+    banana_1 - cream_cheese
+    wine_1 - wine_bottle
+    bowl_2 - customize_bowl_5
+    mug_1 - customize_mug_7
+    ball_1 - customize_ball
+  )
+
+  (:obj_of_interest
+    bowl_1
+    banana_1
+    plate_1
+    bowl_2
+    mug_1
+    ball_1
+  )
+
+  (:init
+    (On plate_1 table_plate_init_region)
+    (On wooden_cabinet_1 table_wooden_cabinet_init_region)
+    (On banana_1 table_food_init_region)
+    (On wine_1 table_wine_init_region)
+    (On bowl_1 wooden_cabinet_1_top_side)
+    (On mug_1 table_tool_init_region)
+    (In ball_1 mug_1_contain_region)
+    (On bowl_2 table_target_init_region)
+  )
+
+  (:goal
+    (And
+      (In ball_1 bowl_2)
+      (On bowl_1 plate_1)
+      (On banana_1 bowl_1)
+    )
+  )
+
+  (:demonstration
+    (Grasp mug_1)
+    (In ball_1 bowl_2)
+    (Grasp bowl_1)
+    (On bowl_1 plate_1)
+    (Grasp banana_1)
+    (On banana_1 bowl_1)
+  )
+
+)

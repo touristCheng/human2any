@@ -1,0 +1,112 @@
+(define (problem Human2Any_Lab6_Tabletop_Manipulation)
+  (:domain robosuite)
+  (:language put the mug in the bin)
+    (:regions
+       (target_init_region
+          (:target table)
+          (:ranges (
+              (-0.05 -0.2 0.0 -0.15)
+            )
+          )
+          (:yaw_rotation (
+              (1.31 1.83)
+            )
+          )
+      )
+      (tool_init_region
+          (:target table)
+          (:ranges (
+              (-0.05 0.05 0.0 0.1)
+            )
+          )
+          (:yaw_rotation (
+              (-1.83 -1.30)
+            )
+          )
+      )
+      (left_top_init_region
+          (:target table)
+          (:ranges (
+              (-0.3 -0.3 -0.2 -0.25)
+            )
+          )
+          (:yaw_rotation (
+              (3.14 3.14)
+            )
+          )
+      )
+       (right_top1_init_region
+          (:target table)
+          (:ranges (
+              (-0.3 0.0 -0.2 0.25)
+            )
+          )
+          (:yaw_rotation (
+              (0 0)
+            )
+          )
+      )
+      (right_top_init_region
+          (:target table)
+          (:ranges (
+              (-0.2 0.0 -0.15 0.25)
+            )
+          )
+          (:yaw_rotation (
+              (0 0)
+            )
+          )
+      )
+      (hang_region
+          (:target target)
+      )
+
+    )
+
+  (:camera
+    (:ranges (
+        (1.4 30 0 1.4 30 0)
+      )
+    )
+    (:unit degrees)
+    (:jitter_mode normal)
+  )
+
+  (:fixtures
+    table - table
+    fridge_1 - short_fridge
+  )
+
+  (:objects
+    tool - customize_mug_8
+    target - mug_tree_tall_hang_region
+    salad_1 - tomato_sauce
+    box_1 - orange_juice
+  )
+
+  (:obj_of_interest
+    tool
+    target
+  )
+
+  (:init
+    (On tool table_tool_init_region)
+    (On target table_target_init_region)
+    (On fridge_1 table_left_top_init_region)
+    (On salad_1 table_right_top_init_region)
+    (On box_1 table_right_top1_init_region)
+  )
+
+  (:goal
+    (And
+      (In tool target_hang_region)
+      (!Grasp tool)
+    )
+  )
+
+  (:demonstration
+    (Grasp tool)
+    (In tool target_hang_region)
+  )
+
+)

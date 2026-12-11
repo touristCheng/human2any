@@ -1,0 +1,66 @@
+# Simulation rollout tasks (mimiclabs human2any_suite).
+#
+# A task domain runs its subtasks in order within one episode. Each subtask grasps `tool`
+# with the first checkpoint (grasp sampler) and moves it relative to `target` with the
+# second one (motion sampler). Checkpoints are directories under --ckpt_root, loaded from
+# models/model_<--ckpt_step>.pt.
+
+action_dim: 6
+horizons: [16, 16]
+# env instances whose names start with one of these are left out of the scene
+objects_to_ignore: [Panda, RethinkMount, PandaGripper, ball]
+
+domains:
+  hang_mug_tree: [hang_mug_tree]
+  pour_in_bowl: [pour_in_bowl]
+  prepare_table: [put_bowl_plate, put_food_bowl]
+  long_horizon: [put_bowl_plate, put_food_bowl, pour_in_bowl_2]
+  articulation: [open_drawer, put_food_drawer, close_drawer, put_bowl_plate]
+
+# post_action: motion appended after the last skill (up, local_up, none)
+tasks:
+  hang_mug_tree:
+    tool: tool
+    target: target
+    post_action: up
+    checkpoints: [grasp_mug_rim_20260325_114426, motion_mug_tree_20260521_150038]
+  pour_in_bowl:
+    tool: tool
+    target: target
+    post_action: none
+    checkpoints: [grasp_mug_handle_side_20260321_164909, motion_mug_bowl_20260330_001617]
+  put_bowl_plate:
+    tool: bowl_1
+    target: plate_1
+    post_action: up
+    checkpoints: [grasp_bowl_rim_20260331_150450, motion_bowl_plate_20260526_235635]
+  put_food_bowl:
+    tool: banana_1
+    target: bowl_1
+    post_action: up
+    checkpoints: [grasp_brush_20260331_151034, motion_food_bowl_20260527_000705]
+  pour_in_bowl_2:
+    tool: mug_1
+    target: bowl_2
+    post_action: none
+    checkpoints: [grasp_mug_handle_side_20260321_164909, motion_mug_bowl_20260330_001617]
+  open_drawer:
+    tool: wooden_cabinet_1_g17
+    target: wooden_cabinet_1_g0
+    post_action: local_up
+    checkpoints: [grasp_drawer_handle_20260809_000722, motion_open_drawer_20260809_001356]
+  put_food_drawer:
+    tool: banana_1
+    target: wooden_cabinet_1_g0
+    post_action: up
+    checkpoints: [grasp_brush_20260331_151034, motion_food_drawer_20260809_185004]
+  close_drawer:
+    tool: wooden_cabinet_1_g17
+    target: wooden_cabinet_1_g0
+    post_action: local_up
+    checkpoints: [grasp_drawer_handle_20260809_000722, motion_close_drawer_20260809_001356]
+  put_pudding_drawer:  # not used by any domain
+    tool: pudding_1
+    target: wooden_cabinet_1_g0
+    post_action: up
+    checkpoints: [grasp_brush_20260331_151034, motion_food_drawer_20260809_001356]

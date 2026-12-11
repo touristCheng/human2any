@@ -1,0 +1,120 @@
+(define (problem Human2Any_Lab2_Tabletop_Manipulation)
+  (:domain robosuite)
+  (:language put the bowl in the top drawer of the cabinet)
+    (:regions
+      (wooden_cabinet_init_region
+          (:target table)
+          (:ranges (
+              (-0.15 0.25 -0.1 0.27)
+            )
+          )
+          (:yaw_rotation (
+              (-0.26 0.26)
+            )
+          )
+      )
+      (top_region
+          (:target wooden_cabinet_1)
+      )
+      (top_side
+          (:target wooden_cabinet_1)
+      )
+      (plate_init_region
+          (:target table)
+          (:ranges (
+              (-0.1 -0.05 -0.05 0.0)
+            )
+          )
+          (:yaw_rotation (
+              (0.0 0.0)
+            )
+          )
+      )
+      (food_init_region
+          (:target table)
+          (:ranges (
+              (0.04 -0.05 0.09 0.05)
+            )
+          )
+          (:yaw_rotation (
+              (0.0 6.28)
+            )
+          )
+      )
+      (wine_init_region
+          (:target table)
+          (:ranges (
+              (0.03 0.15 0.08 0.2)
+            )
+          )
+          (:yaw_rotation (
+              (0.0 6.28)
+            )
+          )
+      )
+      (rack_init_region
+          (:target table)
+          (:ranges (
+              (-0.15 -0.3 -0.1 -0.25)
+            )
+          )
+          (:yaw_rotation (
+              (3.14 3.14)
+            )
+          )
+      )
+
+    )
+
+  (:camera
+    (:ranges (
+        (1.4 30 -0 1.4 30 0)
+      )
+    )
+    (:unit degrees)
+    (:jitter_mode normal)
+  )
+
+  (:fixtures
+    table - table
+    wooden_cabinet_1 - wooden_cabinet
+    rack_1 - wine_rack
+  )
+
+  (:objects
+    bowl_1 - akita_black_bowl
+    plate_1 - plate
+    banana_1 - cream_cheese
+    wine_1 - wine_bottle
+  )
+
+  (:obj_of_interest
+    bowl_1
+    banana_1
+    plate_1
+  )
+
+  (:init
+    (On plate_1 table_plate_init_region)
+    (On wooden_cabinet_1 table_wooden_cabinet_init_region)
+    (On rack_1 table_rack_init_region)
+    (On banana_1 table_food_init_region)
+    (On wine_1 table_wine_init_region)
+    (On bowl_1 wooden_cabinet_1_top_side)
+  )
+
+  (:goal
+    (And
+      (On bowl_1 plate_1)
+      (On banana_1 bowl_1)
+    )
+  )
+
+  (:demonstration
+    (Grasp bowl_1)
+    (On bowl_1 plate_1)
+    (Grasp banana_1)
+    (On banana_1 bowl_1)
+  )
+
+)

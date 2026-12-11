@@ -1,0 +1,28 @@
+__pycache__/
+*.egg-info/
+.DS_Store
+.idea/
+.vscode/
+
+# checkpoints, datasets, external checkouts
+diffusion_models
+/data
+custom_envs/assets/
+thirdparty/
+*.obj
+robosuite.xml
+
+# run outputs
+outputs*/
+logs/
+slurm_logs/
+wandb/
+eval_results/
+local_test*/
+viewer_outputs/
+slurm/jobs/
+
+# mug models, built by scripts/setup_object_assets.py from mimicgen's
+human2any/assets/objects/customize_objects/mug_*/
+# bowl_5 (RoboCasa, see THIRD_PARTY_NOTICES.md) is committed, meshes included
+!human2any/assets/objects/customize_objects/bowl_5/**

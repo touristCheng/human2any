@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "human2any"
+version = "0.1.0"
+description = "Simulation training and rollout code for human2any"
+readme = "README.md"
+# MIT, plus the third-party Apache-2.0 code and CC BY 4.0 bowl model listed in THIRD_PARTY_NOTICES.md
+license = "MIT AND Apache-2.0 AND CC-BY-4.0"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.0",
+    "numpy>=1.22,<2",
+    "robosuite==1.4.1",  # load_controller_config API; mimiclabs targets robosuite 1.4
+    "mujoco>=2.3,<3.2",  # experiments: 3.1.1
+    "mplib>=0.2,<0.3",  # plan_pose / plan_qpos API
+    "open3d>=0.17",
+    "fpsample",
+    "opencv-python",
+    "h5py",
+    "hydra-core>=1.3",
+    "omegaconf>=2.3",
+    "pyyaml",
+    "imageio[ffmpeg]",
+    "pillow",
+    "matplotlib",
+    "termcolor",
+    "wandb",
+    "packaging",
+    "huggingface_hub",  # hf download of the checkpoints and data
+    # CleanDiffuser itself is installed with --no-deps (see README); its modules import these
+    "einops",
+    "av",
+    "zarr<3",
+    "numba",
+    "torchvision",
+    "scipy",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["human2any*"]
+
+[tool.setuptools.package-data]
+human2any = [
+    "assets/panda/*.urdf",
+    "assets/panda/*.srdf",
+    "assets/panda/franka_description/meshes/*/*",
+    "envs/human2any_suite/*/*.bddl",
+    "assets/objects/customize_objects/bowl_5/*.xml",
+    "assets/objects/customize_objects/bowl_5/*/*",
+]
