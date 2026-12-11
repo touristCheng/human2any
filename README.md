@@ -13,7 +13,7 @@ generation are not part of this repository.
 Linux with an NVIDIA GPU (the evaluation runs the samplers on CUDA) and Python 3.10 or newer.
 
 ```bash
-git clone https://github.com/<owner>/human2any.git && cd human2any
+git clone https://github.com/touristCheng/human2any.git && cd human2any
 conda create -n human2any python=3.10 -y && conda activate human2any
 pip install -e ".[test]"
 # CleanDiffuser pins old versions of its requirements; pyproject.toml lists what its modules need
